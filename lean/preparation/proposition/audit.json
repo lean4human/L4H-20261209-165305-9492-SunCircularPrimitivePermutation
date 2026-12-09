@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A field of order seven fails the strict premise. Order eight satisfies it, including in characteristic two.",
+      "clause": "finite-field-order",
+      "conclusion": "For every admitted field, the proposition continues with the requirement to find a cycle for each choice of offset.",
+      "definitions": "Fintype.card F counts all field elements, so it supplies the paper's q including the field zero.",
+      "dependencies": "Mathlib supplies Field and Fintype. The equality decision instance supports the finite representation without narrowing the range.",
+      "hypotheses": "Lean's 7 < Fintype.card F expresses the strict lower bound q > 7. Decidable equality exists for these finite types.",
+      "nonvacuity": "Fields of order eight and eleven both satisfy the premise, and a finite field can be transported to a finite small type.",
+      "quantifiers": "The quantifier over F and its field and finite-type structures covers each finite field before the offset is selected.",
+      "scope_and_credit": "This is the finite-field hypothesis at the bottom of page 11 of Sun's Conjecture 3.8, covering arbitrary finite field orders above seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and nonzero values of the offset are tested, including minus one and two in the field of order eleven.",
+      "clause": "arbitrary-offset",
+      "conclusion": "The required existence is asserted for each offset individually, with the same offset used for all edges of its cycle.",
+      "definitions": "The type of a₀ is F, the underlying field. Only the entries of the cycle are drawn from its nonzero subtype.",
+      "dependencies": "The addition operation on F interprets the offset in each edge label. No extra predicate is imposed on a₀.",
+      "hypotheses": "The source says any element of the field. Lean uses an unqualified field-element binder with the order premise already in force.",
+      "nonvacuity": "Each field has a zero and a unit, so the offset quantifier has instances even before considering other elements.",
+      "quantifiers": "The universal a₀ binder follows the field and precedes existence of the bijection, so the cycle may depend on the offset.",
+      "scope_and_credit": "The unrestricted offset belongs to Sun's conjecture on pages 11 and 12. The later refutation uses its admissible value two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain contains exactly the first through last paper positions after shifting indices by one, even at the smallest admissible order eight.",
+      "clause": "nonzero-permutation",
+      "conclusion": "One common bijection represents the whole circular listing, so every edge product uses entries from this same permutation.",
+      "definitions": "An equivalence from Fin (q - 1) to the subtype of nonzero field elements assigns each position a unique entry and covers every such entry.",
+      "dependencies": "The Lean equivalence provides both injectivity and surjectivity. The nonzero subtype carries each entry and its nonvanishing proof.",
+      "hypotheses": "Only zero is removed from F. The remaining subtype has q minus one elements because q counts the entire finite field.",
+      "nonvacuity": "The index type and the nonzero subtype have the same positive cardinality, so a bijective ordering exists before edge labels are constrained.",
+      "quantifiers": "The existential bijection is chosen after the offset and before testing the universal predicate on the positions.",
+      "scope_and_credit": "The listing clause is Sun's requirement for all nonzero elements across the page break. The initial vertex is free in the paper and in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final index, finRotate returns index zero, making the last value a₀ plus a_{q-1} times a₁ as listed explicitly in the paper.",
+      "clause": "cyclic-shifted-products",
+      "conclusion": "All shifted adjacent product values are primitive. The paper's list gives an individual condition on each value and allows repeated values.",
+      "definitions": "finRotate gives the cyclic successor. Coercing the two entries to F lets Lean multiply them there and then add the offset.",
+      "dependencies": "Mathlib's finRotate implements cyclic succession, and the field operations multiply first and add the offset to the product.",
+      "hypotheses": "The index type comes from the chosen listing of nonzero elements. Each term is evaluated using the single offset selected for the field.",
+      "nonvacuity": "Since q exceeds seven, the cyclic index set is nonempty and the predicate imposes a test on both ordinary edges and the wraparound edge.",
+      "quantifiers": "For the chosen bijection the formula holds for every i in Fin (q - 1), corresponding to all q minus one products in the paper.",
+      "scope_and_credit": "The products are the conclusion of Sun's Conjecture 3.8 on page 12. The following remark checks one example with offset minus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero shifted product fails the power-equals-one condition at the positive exponent q minus one.",
+      "clause": "primitive-element",
+      "conclusion": "Each shifted product generates the nonzero multiplicative group. Its order equals the size of that group.",
+      "definitions": "IsPrimitiveRoot z (q - 1) requires exact multiplicative order q minus one, equivalent to generating the multiplicative group of F.",
+      "dependencies": "Mathlib's IsPrimitiveRoot expresses the root equation and exact order in the field. Its index is the group order used by the manuscript.",
+      "hypotheses": "The field has order q and its group of nonzero elements has order q minus one, which is positive under the strict bound.",
+      "nonvacuity": "The multiplicative group of a finite field is cyclic and has generators, so the predicate describes an actual class of field elements.",
+      "quantifiers": "Primitivity is tested for each shifted product of the same cycle under the chosen field and offset.",
+      "scope_and_credit": "The README spells out Sun's primitive-element terminology. TrureTuring separately shows that no cycle works for field order eleven with offset two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3906db31c9956856cf2487b211291f457dbc2b10983a6f66d6049da6685480e",
+  "repository": "lean4human/L4H-20261209-165305-9492-SunCircularPrimitivePermutation",
+  "reviewer_operation": "site-review-57EDMds02PSnEMidWWJja-dlwf7mQk5tEP3i_HwbnR8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the complete conjecture across pages 11 and 12. They cover the universal finite-field and offset domains, strict order bound, one bijective listing of all nonzero elements, every shifted product including the wraparound edge, and the primitive-element predicate. The manuscript restates the paper's explicit last-to-first product using a successor convention. Remark 3.8 illustrates one admissible instance and introduces no hypothesis.",
+  "source_digest": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22",
+  "target_id": "proposition"
+}

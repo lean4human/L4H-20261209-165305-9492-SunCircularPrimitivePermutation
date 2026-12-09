@@ -24,6 +24,30 @@
           "value": "这条猜想问每个偏移量下能否把有限域的非零元素排成一个环，使环上每对相邻元素的乘积加上偏移量后都生成 $\\mathbb{F}_q^\\times$。"
         }
       },
+      "review": {
+        "boundary_cases": "The test excludes order seven and includes order eight. The offset can be zero. Rotation sends the last index to the first, so the adjacent product across the end of the list is included.",
+        "correspondence": {
+          "conclusion": "For each admissible field and each offset, one bijection must satisfy IsPrimitiveRoot of order q minus one at every cyclic position, including the final edge back to the first position.",
+          "correspondence": "Map paper position i to Lean position i minus one and the listed a_i to the value of the bijection there. The last rotation goes back to index zero. The two expressions then coincide and both require a generator of the same multiplicative group.",
+          "definitions": "Fintype.card F is the field order. The bijection from Fin (Fintype.card F - 1) to the nonzero subtype lists all nonzero elements exactly once. The successor is finRotate and primitivity is exact multiplicative order.",
+          "hypotheses": "Field F and Fintype F give a finite field and 7 < Fintype.card F is the strict order bound. Equality in a finite field is decidable. The offset ranges over the entire field.",
+          "reviewer": "site-review-57EDMds02PSnEMidWWJja-dlwf7mQk5tEP3i_HwbnR8",
+          "scope": "The frozen statement is the positive full conjecture by Zhi-Wei Sun. Remark 3.8 treats field order eleven at offset minus one. The fixed TrureTuring result supplies a later refutation at offset two.",
+          "source_statement": "Conjecture 3.8 of arXiv:1309.1679v9 starts on page 11 and concludes on page 12. For every finite field of order greater than seven and every field element used as the offset, it asks for a cyclic permutation of all nonzero elements whose shifted adjacent products are primitive."
+        },
+        "dependencies": "Target.lean imports Mathlib for field structures, finite-cardinality and equivalence notation, finRotate, and IsPrimitiveRoot. The frozen proposition has no dependency on the separate TrureTuring solution.",
+        "domains": "All finite fields are covered up to isomorphism by small finite types, including extension fields. Offsets and products live in F, entries in its nonzero subtype, and indices in the finite type of size q minus one.",
+        "evidence": {
+          "audit_sha256": "83aeb03d11ae1525c19cee2e03513034d2c0d196db1c7f50ef500c5dbb6714db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3906db31c9956856cf2487b211291f457dbc2b10983a6f66d6049da6685480e"
+        },
+        "nonvacuity": "Finite fields of orders eight and eleven exhibit the admissible domain. The nonzero subtype has q minus one elements, so the bijection type represents a genuine ordering and the product predicate tests at least seven positions.",
+        "preparer": "site-publication-8ca13bb2cbf59934f64d9bc0775f1c33cb70b442",
+        "reviewer": "site-review-57EDMds02PSnEMidWWJja-dlwf7mQk5tEP3i_HwbnR8",
+        "source_sha256": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22",
+        "target_digest": "ab7f61b8a067294aa4e37cee90d9154f6990dfff0a4b8ec14e868027f54a77d6"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "8ca13bb2cbf59934f64d9bc0775f1c33cb70b442",
         "sha256": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab7f61b8a067294aa4e37cee90d9154f6990dfff0a4b8ec14e868027f54a77d6"
     }
   }
