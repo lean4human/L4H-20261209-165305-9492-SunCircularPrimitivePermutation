@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165305-9492-SunCircularPrimitivePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite field $\\mathbb{F}_q$ with $q>7$ have the following property? For every $a_0\\in\\mathbb{F}_q$, there is a circular ordering $(a_1,\\ldots,a_{q-1})$ of the nonzero elements of $\\mathbb{F}_q$ such that every $a_0+a_i a_{i+1}$ for $1\\le i\\le q-1$ is a primitive element of $\\mathbb{F}_q$, where $a_q=a_1$.",
+          "title": "Sun’s Conjecture 3.8 on circular permutations with primitive shifted adjacent products",
+          "value": "The conjecture asks whether the nonzero elements of a finite field can be arranged in one cycle for each offset so that every shifted adjacent product generates $\\mathbb{F}_q^\\times$."
+        },
+        "zh": {
+          "statement": "任取含有 $q>7$ 个元素的有限域 $\\mathbb{F}_q$。对于每个 $a_0\\in\\mathbb{F}_q$，是否都存在 $\\mathbb{F}_q$ 的全体非零元素的一个循环排列 $(a_1,\\ldots,a_{q-1})$，使得对每个 $1\\le i\\le q-1$，$a_0+a_i a_{i+1}$ 都是 $\\mathbb{F}_q$ 的本原元？这里约定 $a_q=a_1$。",
+          "title": "孙智伟关于平移后相邻乘积均为本原元的循环排列猜想 3.8",
+          "value": "这条猜想问每个偏移量下能否把有限域的非零元素排成一个环，使环上每对相邻元素的乘积加上偏移量后都生成 $\\mathbb{F}_q^\\times$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 3, pp. 11–12, Conjecture 3.8 (dated 17 September 2013). The assertion starts at the bottom of p. 11 and continues at the top of p. 12.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed Conjecture 3.8 on 17 September 2013. Remark 3.8 gives an example at field order 11 with offset −1. The fixed TrureTuring declaration formally refutes the universal conjecture at field order 11 with offset 2.",
+        "revision": "8ca13bb2cbf59934f64d9bc0775f1c33cb70b442",
+        "sha256": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22"
+      },
+      "state": "preparing",
+      "target_digest": "ab7f61b8a067294aa4e37cee90d9154f6990dfff0a4b8ec14e868027f54a77d6"
+    }
+  }
 }
