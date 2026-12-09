@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every finite field $\\mathbb{F}_q$ with $q>7$ have the following property?",
+      "id": "finite-field-order",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n    7 < Fintype.card F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the offset $a_0$ may be any field element, including zero.",
+      "id": "arbitrary-offset",
+      "lean_fragment": "∀ a₀ : F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a circular ordering $(a_1,\\ldots,a_{q-1})$ of the nonzero elements of $\\mathbb{F}_q$",
+      "id": "nonzero-permutation",
+      "lean_fragment": "∃ e : Fin (Fintype.card F - 1) ≃ {x : F // x ≠ 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $a_0+a_i a_{i+1}$ for $1\\le i\\le q-1$ is a primitive element of $\\mathbb{F}_q$, where $a_q=a_1$.",
+      "id": "cyclic-shifted-products",
+      "lean_fragment": "∀ i, IsPrimitiveRoot\n          (a₀ + (e i : F) * (e (finRotate _ i) : F)) (Fintype.card F - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element is primitive if it generates the multiplicative group $\\mathbb{F}_q^\\times$, equivalently if its multiplicative order is $q-1$.",
+      "id": "primitive-element",
+      "lean_fragment": "IsPrimitiveRoot\n          (a₀ + (e i : F) * (e (finRotate _ i) : F)) (Fintype.card F - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ca13bb2cbf59934f64d9bc0775f1c33cb70b442",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the permutation as a bijection and the successor by cyclic rotation. A separately cited TrureTuring declaration refutes the full assertion at field order eleven and offset two.",
+      "credit": "Zhi-Wei Sun posed Conjecture 3.8 on 17 September 2013. Remark 3.8 illustrates offset minus one at field order eleven. The fixed TrureTuring declaration supplies the refutation at offset two.",
+      "motivation": "Sun asks whether the nonzero elements of a finite field can be placed in one cycle for each offset so that every shifted adjacent product generates the field's multiplicative group.",
+      "statement": "Does every finite field $\\mathbb{F}_q$ with $q>7$ have the following property? For every $a_0\\in\\mathbb{F}_q$, there is a circular ordering $(a_1,\\ldots,a_{q-1})$ of the nonzero elements of $\\mathbb{F}_q$ such that every $a_0+a_i a_{i+1}$ for $1\\le i\\le q-1$ is a primitive element of $\\mathbb{F}_q$, where $a_q=a_1$.",
+      "title": "Sun’s Conjecture 3.8 on circular permutations with primitive shifted adjacent products"
+    },
+    "zh": {
+      "contribution": "Lean 用双射表达排列，用循环轮换表达相邻位置，以精确乘法阶表达本原性。另行引用的 TrureTuring 声明在域阶十一、偏移量二时给出否证。",
+      "credit": "孙智伟于 2013 年 9 月 17 日提出猜想 3.8，并在 Remark 3.8 中给出域阶十一、偏移量负一的成功算例。域阶十一、偏移量二的否证归于固定的 TrureTuring 声明。",
+      "motivation": "孙智伟问，对每个符合阶数下界的有限域以及每个偏移量，能否将全体非零元排成一个环，使每个相邻积平移后都生成乘法群。",
+      "statement": "任取含有 $q>7$ 个元素的有限域 $\\mathbb{F}_q$。对于每个 $a_0\\in\\mathbb{F}_q$，是否都存在 $\\mathbb{F}_q$ 的全体非零元素的一个循环排列 $(a_1,\\ldots,a_{q-1})$，使得对每个 $1\\le i\\le q-1$，$a_0+a_i a_{i+1}$ 都是 $\\mathbb{F}_q$ 的本原元？这里约定 $a_q=a_1$。",
+      "title": "孙智伟关于平移后相邻乘积均为本原元的循环排列猜想 3.8"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165305-9492-SunCircularPrimitivePermutation",
+  "review_scope": {
+    "boundary_cases": "The test excludes order seven and includes order eight. The offset can be zero. Rotation sends the last index to the first, so the adjacent product across the end of the list is included.",
+    "correspondence": {
+      "conclusion": "For each admissible field and each offset, one bijection must satisfy IsPrimitiveRoot of order q minus one at every cyclic position, including the final edge back to the first position.",
+      "correspondence": "Map paper position i to Lean position i minus one and the listed a_i to the value of the bijection there. The last rotation goes back to index zero. The two expressions then coincide and both require a generator of the same multiplicative group.",
+      "definitions": "Fintype.card F is the field order. The bijection from Fin (Fintype.card F - 1) to the nonzero subtype lists all nonzero elements exactly once. The successor is finRotate and primitivity is exact multiplicative order.",
+      "hypotheses": "Field F and Fintype F give a finite field and 7 < Fintype.card F is the strict order bound. Equality in a finite field is decidable. The offset ranges over the entire field.",
+      "reviewer": "site-review-57EDMds02PSnEMidWWJja-dlwf7mQk5tEP3i_HwbnR8",
+      "scope": "The frozen statement is the positive full conjecture by Zhi-Wei Sun. Remark 3.8 treats field order eleven at offset minus one. The fixed TrureTuring result supplies a later refutation at offset two.",
+      "source_statement": "Conjecture 3.8 of arXiv:1309.1679v9 starts on page 11 and concludes on page 12. For every finite field of order greater than seven and every field element used as the offset, it asks for a cyclic permutation of all nonzero elements whose shifted adjacent products are primitive."
+    },
+    "dependencies": "Target.lean imports Mathlib for field structures, finite-cardinality and equivalence notation, finRotate, and IsPrimitiveRoot. The frozen proposition has no dependency on the separate TrureTuring solution.",
+    "domains": "All finite fields are covered up to isomorphism by small finite types, including extension fields. Offsets and products live in F, entries in its nonzero subtype, and indices in the finite type of size q minus one.",
+    "nonvacuity": "Finite fields of orders eight and eleven exhibit the admissible domain. The nonzero subtype has q minus one elements, so the bijection type represents a genuine ordering and the product predicate tests at least seven positions.",
+    "preparer": "site-publication-8ca13bb2cbf59934f64d9bc0775f1c33cb70b442",
+    "reviewer": "site-review-57EDMds02PSnEMidWWJja-dlwf7mQk5tEP3i_HwbnR8",
+    "source_sha256": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22",
+    "target_digest": "ab7f61b8a067294aa4e37cee90d9154f6990dfff0a4b8ec14e868027f54a77d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 3, pp. 11–12, Conjecture 3.8 (dated 17 September 2013). The assertion starts at the bottom of p. 11 and continues at the top of p. 12.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed Conjecture 3.8 on 17 September 2013. Remark 3.8 gives an example at field order 11 with offset −1. The fixed TrureTuring declaration formally refutes the universal conjecture at field order 11 with offset 2.",
+    "revision": "8ca13bb2cbf59934f64d9bc0775f1c33cb70b442",
+    "sha256": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22"
+  },
+  "source_digest": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22",
+  "sources": {
+    "README.md": {
+      "sha256": "232ee2d5a74ef1fc3c66ef652f056340f5d20a52a90b45a873ebfbe1fb4f9c22"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Sun's Conjecture 3.8 on circular permutations with primitive shifted products. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n    7 < Fintype.card F → ∀ a₀ : F,\n      ∃ e : Fin (Fintype.card F - 1) ≃ {x : F // x ≠ 0},\n        ∀ i, IsPrimitiveRoot\n          (a₀ + (e i : F) * (e (finRotate _ i) : F)) (Fintype.card F - 1)\n",
+    "state": "preparing",
+    "target_digest": "ab7f61b8a067294aa4e37cee90d9154f6990dfff0a4b8ec14e868027f54a77d6"
+  },
+  "target_id": "proposition"
+}
